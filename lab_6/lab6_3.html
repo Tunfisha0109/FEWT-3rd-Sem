@@ -1,0 +1,23 @@
+<!--  WAP to display students stored in array. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab6_3</title>
+</head>
+<body>
+    <script>
+
+        Student = [{name:'DEVANSHI', image: ''}, 
+        {name:'SHAILJA', image: ''}, {name:'VISHVA', image: ''}];
+
+        for(i=0; i<Student.length; i++){
+            document.write("Student name:"+Student[i].name+"<br\>");
+            document.write("<img src=\""+Student[i].image+"\"/>"+"<br\>");
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!-- Demonstrate different array functions like push, pop, shift, unshift, splice, sort etc… -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab6_2</title>
+</head>
+<body>
+    <script>
+
+        a = [10,20,30,40,50];
+
+        document.write("Add element in last(push):<br\>");
+        a.push(60);
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+
+        document.write("Remove element in last(pop):<br\>");
+        a.pop();
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+
+        document.write("Remove element in first(shift):<br\>");
+        a.shift();
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+
+        document.write("Add element in first(unshift):<br\>");
+        a.unshift(9);
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+
+        document.write("Reverse an element(Reverse):<br\>");
+        a.reverse();
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+
+        document.write("Remove element of middel(splice):<br\>");
+        a.splice(4,1,10);
+        for(i=0; i<a.length; i++){
+            document.write(a[i]+" ");
+        }
+        document.write("<br\>");
+        document.write("<hr>");
+    </script>
+</body>
+</html>
