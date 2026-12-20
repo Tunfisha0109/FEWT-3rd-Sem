@@ -1,0 +1,108 @@
+<!-- WAP to create a basic graphical Calculator using HTML and JavaScript. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab7_1</title>
+    <style>
+
+        #screen{
+            width: 42.5%;
+            height: 60px;
+            margin: 5px;
+            font-size: x-large;
+        }
+
+        #oper{
+            width: 10%;
+            height: 60px;
+            margin: 5px;
+            font-size: 30px;
+        }
+
+        #num{
+          width: 10%; 
+          height: 60px;
+          margin: 5px; 
+          font-size: 30px;
+        }
+
+        #clear{
+            width: 10%; 
+            height: 60px;  
+            background-color: red;
+            color: white;
+            margin: 5px;
+            font-size: 30px;
+        }
+        
+        #equal{
+            width: 10%;
+            height: 60px;
+            background-color: green;
+            color: white;
+            margin: 5px;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="click">
+        <div>
+        <input type="text" id="screen" readonly>
+        </div>
+        
+        <div>
+        <button id="clear" onclick="clearscreen()">C</button>
+        <button id="oper" onclick="press('/')">/</button>
+        <button id="oper" onclick="press('*')">*</button>
+        <button id="oper" onclick="press('-')">-</button>
+        </div>
+
+        <div>
+        <button id="num" onclick="press('7')">7</button>
+        <button id="num" onclick="press('8')">8</button>
+        <button id="num" onclick="press('9')">9</button>
+        <button id="oper" onclick="press('+')">+</button>
+        </div>
+
+        <div>
+        <button id="num" onclick="press('4')">4</button>
+        <button id="num" onclick="press('5')">5</button>
+        <button id="num" onclick="press('6')">6</button>
+        <button id="equal" onclick="eql()">=</button>
+        </div>
+
+        <div>
+        <button id="num" onclick="press('1')">1</button>
+        <button id="num" onclick="press('2')">2</button>
+        <button id="num" onclick="press('3')">3</button>
+        <button id="num" onclick="press('0')">0</button>
+        </div>
+
+    </div>
+
+    <script>
+        screen = document.getElementById("screen");
+
+        function press(value){
+            screen.value += value;
+        }
+
+        function clearscreen(){
+            screen.value = " ";
+        }
+
+        function eql(){
+            try{
+                screen.value = eval(screen.value);
+            }
+            catch(err){
+                screen.vaalue= err;
+            }
+        }
+    </script>
+</body>
+</html>

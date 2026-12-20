@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Scientific Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #0f2027);
+      padding: 15px;
+    }
+
+    .calculator {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .mode-btn {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .screen {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    #history {
+      color: #64748b;
+      font-size: 13px;
+      min-height: 18px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #display {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-size: 28px;
+      font-weight: 600;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    button.btn {
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #e2e8f0;
+      background: rgba(51, 65, 85, 0.8);
+      transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+    }
+
+    button.btn:hover {
+      background: rgba(71, 85, 105, 0.95);
+    }
+
+    button.btn:active {
+      transform: scale(0.94);
+    }
+
+    .sci {
+      background: rgba(15, 23, 42, 0.7) !important;
+      color: #38bdf8 !important;
+      font-size: 14px !important;
+    }
+
+    .sci:hover {
+      background: rgba(30, 41, 59, 0.95) !important;
+    }
+
+    .operator {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #fbbf24 !important;
+      font-size: 18px !important;
+    }
+
+    .operator:hover {
+      background: rgba(245, 158, 11, 0.35) !important;
+    }
+
+    .clear {
+      background: rgba(239, 68, 68, 0.2) !important;
+      color: #f87171 !important;
+    }
+
+    .clear:hover {
+      background: rgba(239, 68, 68, 0.35) !important;
+    }
+
+    .equal {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: #ffffff !important;
+      font-size: 20px !important;
+      grid-column: span 2;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+    }
+
+    .equal:hover {
+      background: linear-gradient(135deg, #34d399, #10b981) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="top-bar">
+      <span>SciCalc</span>
+      <button class="mode-btn" id="modeBtn" onclick="toggleMode()">DEG</button>
+    </div>
+
+    <div class="screen">
+      <div id="history"></div>
+      <input type="text" id="display" readonly placeholder="0">
+    </div>
+
+    <div class="buttons">
+      <!-- Row 1 -->
+      <button class="btn sci" onclick="applyFunc('sin')">sin</button>
+      <button class="btn sci" onclick="applyFunc('cos')">cos</button>
+      <button class="btn sci" onclick="applyFunc('tan')">tan</button>
+      <button class="btn sci" onclick="applyFunc('log')">log</button>
+      <button class="btn sci" onclick="applyFunc('ln')">ln</button>
+
+      <!-- Row 2 -->
+      <button class="btn sci" onclick="applyFunc('sqrt')">√</button>
+      <button class="btn sci" onclick="applyFunc('sq')">x²</button>
+      <button class="btn sci" onclick="appendValue('**')">xʸ</button>
+      <button class="btn sci" onclick="applyFunc('fact')">n!</button>
+      <button class="btn sci" onclick="applyFunc('inv')">1/x</button>
+
+      <!-- Row 3 -->
+      <button class="btn sci" onclick="appendValue('(')">(</button>
+      <button class="btn sci" onclick="appendValue(')')">)</button>
+      <button class="btn sci" onclick="appendValue(Math.PI.toFixed(6))">π</button>
+      <button class="btn clear" onclick="clearDisplay()">C</button>
+      <button class="btn clear" onclick="deleteLast()">⌫</button>
+
+      <!-- Row 4 -->
+      <button class="btn" onclick="appendValue('7')">7</button>
+      <button class="btn" onclick="appendValue('8')">8</button>
+      <button class="btn" onclick="appendValue('9')">9</button>
+      <button class="btn sci" onclick="appendValue('%')">%</button>
+      <button class="btn operator" onclick="appendValue('/')">÷</button>
+
+      <!-- Row 5 -->
+      <button class="btn" onclick="appendValue('4')">4</button>
+      <button class="btn" onclick="appendValue('5')">5</button>
+      <button class="btn" onclick="appendValue('6')">6</button>
+      <button class="btn sci" onclick="appendValue(Math.E.toFixed(6))">e</button>
+      <button class="btn operator" onclick="appendValue('*')">×</button>
+
+      <!-- Row 6 -->
+      <button class="btn" onclick="appendValue('1')">1</button>
+      <button class="btn" onclick="appendValue('2')">2</button>
+      <button class="btn" onclick="appendValue('3')">3</button>
+      <button class="btn sci" onclick="negate()">±</button>
+      <button class="btn operator" onclick="appendValue('-')">−</button>
+
+      <!-- Row 7 -->
+      <button class="btn" onclick="appendValue('0')">0</button>
+      <button class="btn" onclick="appendValue('.')">.</button>
+      <button class="btn operator" onclick="appendValue('+')">+</button>
+      <button class="btn equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const historyEl = document.getElementById("history");
+    const modeBtn = document.getElementById("modeBtn");
+    let isDegree = true;
+
+    function toggleMode() {
+      isDegree = !isDegree;
+      modeBtn.textContent = isDegree ? "DEG" : "RAD";
+    }
+
+    function appendValue(value) {
+      if (display.value === "Error") display.value = "";
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+      historyEl.textContent = "";
+    }
+
+    function deleteLast() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function negate() {
+      if (!display.value) return;
+      if (display.value.startsWith("-")) {
+        display.value = display.value.slice(1);
+      } else {
+        display.value = "-" + display.value;
+      }
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n)) return NaN;
+      if (n === 0 || n === 1) return 1;
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    function applyFunc(func) {
+      let val = parseFloat(display.value);
+      if (isNaN(val)) return;
+
+      let result;
+      let angle = isDegree ? (val * Math.PI) / 180 : val;
+
+      switch (func) {
+        case "sin": result = Math.sin(angle); historyEl.textContent = `sin(${val}${isDegree ? "°" : ""})`; break;
+        case "cos": result = Math.cos(angle); historyEl.textContent = `cos(${val}${isDegree ? "°" : ""})`; break;
+        case "tan": result = Math.tan(angle); historyEl.textContent = `tan(${val}${isDegree ? "°" : ""})`; break;
+        case "log": result = Math.log10(val); historyEl.textContent = `log(${val})`; break;
+        case "ln":  result = Math.log(val);   historyEl.textContent = `ln(${val})`; break;
+        case "sqrt": result = Math.sqrt(val); historyEl.textContent = `√(${val})`; break;
+        case "sq":   result = val * val;      historyEl.textContent = `(${val})²`; break;
+        case "inv":  result = 1 / val;        historyEl.textContent = `1/(${val})`; break;
+        case "fact": result = factorial(val); historyEl.textContent = `${val}!`; break;
+      }
+
+      if (isNaN(result) || !isFinite(result)) {
+        display.value = "Error";
+      } else {
+        display.value = Number(result.toFixed(8));
+      }
+    }
+
+    function calculate() {
+      if (!display.value) return;
+      try {
+        historyEl.textContent = display.value + " =";
+        let result = eval(display.value);
+        if (isNaN(result) || !isFinite(result)) {
+          display.value = "Error";
+        } else {
+          display.value = Number(result.toFixed(8));
+        }
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    // Keyboard Support
+    document.addEventListener("keydown", (e) => {
+      if ((e.key >= "0" && e.key <= "9") || "+-*/().%".includes(e.key)) {
+        appendValue(e.key);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === "Backspace") {
+        deleteLast();
+      } else if (e.key === "Escape") {
+        clearDisplay();
+      }
+    });
+  </script>
+
+</body>
+</html>
