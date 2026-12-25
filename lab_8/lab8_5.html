@@ -1,0 +1,21 @@
+<!-- WAP to demonstrate change in properties of HTML element using JavaScript. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab8_5</title>
+</head>
+<body>
+    <button id="changetext" onclick="change()">Click</button>
+    <p id="text">Hello Word</p>
+
+    <script>
+        function change(){
+            document.getElementById("text").innerHTML = "<b>hello word</b>"
+            document.getElementById("text").style.fontsize="30px"
+        }
+    </script>
+</body>
+</html>

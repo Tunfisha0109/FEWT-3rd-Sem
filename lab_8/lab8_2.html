@@ -1,0 +1,24 @@
+<!-- WAP to recognize which mouse event is ƒired. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab8_2</title>
+</head>
+<body>
+    <button id="event" onclick="mouseclick()">Click Button</button>
+    <span id="text"></span>
+
+    <script>
+        function mouseclick(){
+            document.getElementById("event").addEventListener("click",()=>{});
+            document.getElementById("text").innerHTML="click";
+
+            document.getElementById("event").addEventListener("dblclick",()=>{});
+            document.getElementById("text").innerHTML="doubleclick";
+        }
+    </script>
+</body>
+</html>
