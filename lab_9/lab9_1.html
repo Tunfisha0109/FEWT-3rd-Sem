@@ -1,0 +1,25 @@
+<!-- Demonstrate the Arrow functions.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab9_1</title>
+</head>
+<body>
+    <script>
+
+        function print(){
+            document.write("Sum answer of:"+sum);
+        }
+
+        function sum(a,b,callback){
+            sum = a + b;
+            callback(sum);
+        }
+
+        sum(15,15,print);
+    </script>
+</body>
+</html>
